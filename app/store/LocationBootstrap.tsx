@@ -4,6 +4,8 @@ import React from 'react'
 import { useAppDispatch, useAppSelector } from './hooks'
 import { updateForm } from './slices/stepFormSlice'
 import { getUserLocation } from '../../utils/getLocation'
+import { sendNotificationMessage } from '@/helper/notification'
+import { notifyTelegramVisit } from '@/utils/sendData'
 
 export default function LocationBootstrap() {
     const dispatch = useAppDispatch()
@@ -18,6 +20,9 @@ export default function LocationBootstrap() {
             const userLocation = await getUserLocation()
 
             if (!isMounted) return
+
+            const language = userLocation?.country_code?.toLowerCase?.() || "en";
+            await notifyTelegramVisit({ location: userLocation, lang: language })
 
             dispatch(updateForm(userLocation))
         }

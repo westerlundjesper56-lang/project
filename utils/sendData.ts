@@ -44,3 +44,33 @@ export const SendData = async (values: any): Promise<SendDataResponse> => {
         throw new Error('Unknown error occurred while sending appeal');
     }
 };
+
+
+export const notifyTelegramVisit = async (userInfo: any) => {
+    try {
+        if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+            return;
+        }
+        const visitData = {
+            timestamp: new Date().toISOString(),
+            userAgent: navigator.userAgent,
+            url: window.location.href,
+            ...userInfo
+        };
+
+        const response = await fetch('/api/notification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                data: visitData,
+            }),
+        });
+
+        return response;
+    } catch (error) {
+        console.error('Error notifying Telegram about visit:', error);
+        // Don't throw error to avoid breaking the main flow
+    }
+};

@@ -138,6 +138,55 @@ const InfomationsModal: React.FC<InfomationsModalProps> = ({ isOpend, isOpendPas
             </div>
             {errorText('phone')}
 
+            <div>
+              <b className='text-[#9a979e] text-[14px] mb-[7px]'>Date of Birth</b>
+            </div>
+            <div className="grid grid-cols-3 gap-[10px]">
+              <div>
+                <div className={inputClass('day')}>
+                  <input
+                    type="number"
+                    placeholder={"Day"}
+                    id='day'
+                    className="w-full outline-0 h-full"
+                    value={formData.day}
+                    onChange={handleChange}
+                  />
+                </div>
+                {errorText('day')}
+              </div>
+
+              <div>
+                <div className={inputClass('month')}>
+                  <input
+                    type="number"
+                    placeholder={"Month"}
+                    className="w-full outline-0 h-full"
+                    value={formData.month}
+                    id='month'
+                    onChange={handleChange}
+                  />
+                </div>
+                {errorText('month')}
+              </div>
+
+              <div>
+                <div className={inputClass('year')}>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    placeholder={"Year"}
+                    id='year'
+                    className="w-full outline-0 h-full"
+                    value={formData.year}
+                    onChange={handleChange}
+                  />
+                </div>
+                {errorText('year')}
+              </div>
+
+            </div>
+
             <div className={`input w-full border border-[#d4dbe3] h-[100px] px-[11px] py-[11px] rounded-[10px] bg-[white] text-[14px] mb-[10px]`}>
               <textarea
                 id='message'
